@@ -1,0 +1,49 @@
+{
+  "name": "ridenearby-backend",
+  "version": "1.0.0",
+  "description": "RideNearby-backend is a REST API for a ride-hailing service. It manages drivers and riders, finds the closest available drivers, and runs a trip from request to payment, rating and driver payout.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node ./bin/run.js",
+    "dev": "nodemon ./bin/run.js",
+    "test": "jest --runInBand",
+    "test:coverage": "jest --runInBand --coverage",
+    "db:create": "sequelize-cli db:create",
+    "migrate": "sequelize-cli db:migrate",
+    "migrate:undo": "sequelize-cli db:migrate:undo",
+    "migrate:undo:all": "sequelize-cli db:migrate:undo:all",
+    "db:setup": "npm run db:create && npm run migrate && npm run seed",
+    "seed": "sequelize-cli db:seed:all",
+    "seed:undo": "sequelize-cli db:seed:undo:all",
+    "db:drop": "sequelize-cli db:drop",
+    "db:reset": "npm run db:drop && npm run db:setup"
+  },
+  "keywords": [],
+  "author": "Christian Uwakristu",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "body-parser": "^1.19.0",
+    "dateformat": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "joi": "^17.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "lodash": "^4.18.1",
+    "morgan": "^1.10.0",
+    "pg": "^8.3.3",
+    "pg-hstore": "^2.3.3",
+    "sequelize": "^6.37.8",
+    "stripe": "^23.2.0"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "jest": "^30.5.2",
+    "nodemon": "^2.0.4",
+    "sequelize-cli": "^6.6.5",
+    "supertest": "^7.3.2"
+  },
+  "overrides": {
+    "glob@^10.0.0": "^12.0.0"
+  }
+}
